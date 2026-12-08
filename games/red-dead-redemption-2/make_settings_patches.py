@@ -29,7 +29,7 @@ GROUPS = [
  ("Disable Damage Models", "Sets the damage-models-disabled setting.", [('b',0x10c,1)]),
  ("Disable Probe Relight Every Frame", "Stops light probes from being relit every frame.", [('b',0x138,0)]),
  ("Fewer Texture Upgrades Per Frame", "Limits texture upgrades to one per frame. Textures sharpen more slowly.", [('d',0xe0,1)]),
- ("Checkerboard Rendering (experimental)", "Turns the game's checkerboard setting on. Meant for PS4 Pro; may do nothing or corrupt the image on a base console.", [('b',0xe9,1)]),
+ # No checkerboard patch: with checkerboardEnabled (byte 0xe9) set to 1 the scaled scene is drawn unstretched in the top-left corner on a base PS4.
 ]
 # Patches that do not go through the settings node: (name, note, [(address, bytes)])
 DIRECT = [

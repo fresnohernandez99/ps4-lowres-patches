@@ -108,8 +108,8 @@
             <Line Type="bytes" Address="0x0794b150" Value="909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090"/>
             <Line Type="bytes" Address="0x0794b180" Value="909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090"/>
             <Line Type="bytes" Address="0x0794b1b0" Value="909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090"/>
-            <Line Type="bytes" Address="0x0794b1e0" Value="909090909090909090909090909090909090909090909090909090909090909090909090"/>
-            <Line Type="bytes" Address="0x0794b204" Value="498b8424bc010000e9dfb3e3f8"/>
+            <Line Type="bytes" Address="0x0794b1e0" Value="909090909090909090909090909090909090909090909090"/>
+            <Line Type="bytes" Address="0x0794b1f8" Value="498b8424bc010000e9ebb3e3f8"/>
             <Line Type="bytes" Address="0x007865e8" Value="e9134a1c07909090"/>
         </PatchList>
     </Metadata>
@@ -303,17 +303,6 @@
               AppElf="eboot.bin">
         <PatchList>
             <Line Type="bytes" Address="0x0794b1ec" Value="41c78424e000000001000000"/>
-        </PatchList>
-    </Metadata>
-    <Metadata Title="Red Dead Redemption 2"
-              Name="Checkerboard Rendering (experimental)"
-              Note="Turns the game's checkerboard setting on. Meant for PS4 Pro; may do nothing or corrupt the image on a base console. Needs the Graphics Settings master code."
-              Author="GOku99"
-              PatchVer="1.0"
-              AppVer="01.32"
-              AppElf="eboot.bin">
-        <PatchList>
-            <Line Type="bytes" Address="0x0794b1f8" Value="41c68424e900000001909090"/>
         </PatchList>
     </Metadata>
     <Metadata Title="Red Dead Redemption 2"

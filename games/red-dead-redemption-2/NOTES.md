@@ -33,6 +33,7 @@ The 360p patch uses index 1 and changes the first denominator (`0x072206a0`) fro
 |---|---|
 | Only the global store at `0x00786846` replaced by a constant | No visible change. |
 | Only the load at `0x00587b92` forced | The scene renders at the small size but is drawn unscaled in the top-left corner of the 1080p frame; cutscenes show further nested boxes. |
+| `checkerboardEnabled` (`+0x0e9`) set to 1 together with a resolution patch | Same corner picture on a base PS4: the scaled scene is drawn unscaled in the top-left corner. No checkerboard patch is shipped for this reason. |
 | All three lines | Full-screen picture at the scaled size, in gameplay and cutscenes. |
 
 So the stretch to full screen follows the index stored in the live settings node, not the global.

@@ -66,7 +66,6 @@ These patches force settings the game inherited from its PC version. Turn on **G
 | Disable Damage Models | Damage models off | not tested |
 | Disable Probe Relight Every Frame | Per-frame probe relighting off | not tested |
 | Fewer Texture Upgrades Per Frame | One texture upgrade per frame | not tested |
-| Checkerboard Rendering (experimental) | The game's checkerboard setting on | not tested |
 
 "On in the test" means the patch was on and the game ran normally, but the screenshots taken could not show whether the setting changed anything. Some settings may already be at their lowest on the console.
 
@@ -182,7 +181,6 @@ Estos parches fuerzan ajustes que el juego heredó de su versión de PC. Activa 
 | Disable Damage Models | Modelos de daño apagados | sin probar |
 | Disable Probe Relight Every Frame | Reiluminación de sondas por fotograma apagada | sin probar |
 | Fewer Texture Upgrades Per Frame | Una mejora de textura por fotograma | sin probar |
-| Checkerboard Rendering (experimental) | El ajuste de checkerboard del juego activado | sin probar |
 
 "Activado en la prueba" significa que el parche estaba activado y el juego corrió con normalidad, pero las capturas tomadas no permiten ver si el ajuste cambió algo. Puede que algunos ajustes ya estén al mínimo en la consola.
 
