@@ -4,7 +4,7 @@
 
 GoldHEN patches that make PS4 games render below their usual resolution, for a steadier frame rate and a cooler console: fewer pixels to draw means less work for the GPU.
 
-Some games can only go below 720p with help. For those, a small GnmScale effect in this repository stretches the picture back to full screen.
+Some games can only go below 720p with help. For those, a small GnmScale effect in this repository stretches the picture back to full screen. Others have a resolution scale of their own and need nothing else.
 
 ![Bloodborne rendering at 640x360, stretched to full screen, 60 FPS](games/bloodborne/screenshots/05-gameplay-360p.jpg)
 
@@ -13,8 +13,9 @@ Some games can only go below 720p with help. For those, a small GnmScale effect 
 | Game | Title ID | Version | Render sizes | Needs GnmScale | Status | Guide |
 |---|---|---|---|---|---|---|
 | Bloodborne | `CUSA00900` | 1.09 | 960×540, 640×360 | yes | tested on console | [games/bloodborne](games/bloodborne/README.md) |
+| Red Dead Redemption 2 | `CUSA08519` | 1.32 | 1440×810, 1280×720, 960×540, 640×360 | no | 540p and 360p tested on console | [games/red-dead-redemption-2](games/red-dead-redemption-2/README.md) |
 
-Planned next: Red Dead Redemption 2. Nothing for it is in the repository yet.
+The Red Dead Redemption 2 file also has a frame-rate unlock and patches that force the game's graphics settings down; its guide says which of those are tested.
 
 A patch only works on the exact game version listed, because it changes fixed addresses in that version's executable.
 
@@ -45,14 +46,14 @@ Updating patches from the GoldHEN menu replaces the XML files with the stock one
 ## Use
 
 1. On the game icon press OPTIONS, open the GoldHEN patch menu and turn on **one** resolution patch.
-2. If the patch name says it needs the GnmScale stretch, open the GnmScale app, make the plugin active for the game, turn **ReShade effects** on and turn on the technique named in the patch's note.
+2. If the patch name says it needs the GnmScale stretch (games marked "Needs GnmScale" only), open the GnmScale app, make the plugin active for the game, turn **ReShade effects** on and turn on the technique named in the patch's note.
 3. Close and reopen the game. Patches load when the game boots.
 
 Each game's guide shows these steps with screenshots.
 
 ## The CornerStretch effect
 
-Games patched this way draw a small picture in the top-left corner of a 1280×720 screen. Each technique enlarges one corner size to the whole screen:
+Games marked "Needs GnmScale" draw a small picture in the top-left corner of a 1280×720 screen. Each technique enlarges one corner size to the whole screen:
 
 | Technique | Corner it stretches | Use with |
 |---|---|---|
@@ -115,12 +116,13 @@ Then:
 - The PS4 system does not accept screen buffers smaller than 1280×720. A game that asks for less closes at boot.
 - A patch here lowers the game's internal render size and, where the game ties that size to its screen buffers, keeps only the buffers registered with the system at 1280×720.
 - A game that copies its picture to the screen without scaling then shows it in the top-left corner. `CornerStretch.fx` runs on the finished frame and enlarges that corner to the whole screen.
+- A game with a resolution scale of its own (Red Dead Redemption 2) keeps its 1080p screen buffers and scales only the 3D scene. The patch turns that scale on, and the game stretches the scene itself.
 
-Because the whole frame is stretched, the interface is low resolution too in those games.
+Where the whole frame is stretched, the interface is low resolution too. Where the game scales only the scene, the interface stays sharp.
 
 ## Credits
 
-- Low-resolution patches by GOku99, built on existing patches whose authors are named in each game's guide.
+- Low-resolution patches by GOku99, built on existing patches and research whose authors are named in each game's guide.
 - All other patches in the XML files come unchanged from the GoldHEN patch database and keep their original authors.
 - GnmScale is a separate project by its own author.
 
@@ -132,7 +134,7 @@ Because the whole frame is stretched, the interface is low resolution too in tho
 
 Parches de GoldHEN para que los juegos de PS4 rendericen por debajo de su resolución habitual, para un FPS más estable y controlar la temperatura de la consola: menos píxeles que dibujar es menos trabajo para la GPU.
 
-Algunos juegos solo pueden bajar de 720p con ayuda. Para esos, un pequeño efecto de GnmScale incluido en este repositorio estira la imagen a pantalla completa.
+Algunos juegos solo pueden bajar de 720p con ayuda. Para esos, un pequeño efecto de GnmScale incluido en este repositorio estira la imagen a pantalla completa. Otros tienen su propia escala de resolución y no necesitan nada más.
 
 ![Bloodborne renderizando a 640x360, estirado a pantalla completa, 60 FPS](games/bloodborne/screenshots/05-gameplay-360p.jpg)
 
@@ -141,8 +143,9 @@ Algunos juegos solo pueden bajar de 720p con ayuda. Para esos, un pequeño efect
 | Juego | Title ID | Versión | Tamaños de render | Necesita GnmScale | Estado | Guía |
 |---|---|---|---|---|---|---|
 | Bloodborne | `CUSA00900` | 1.09 | 960×540, 640×360 | sí | probado en consola | [games/bloodborne](games/bloodborne/README.md#español) |
+| Red Dead Redemption 2 | `CUSA08519` | 1.32 | 1440×810, 1280×720, 960×540, 640×360 | no | 540p y 360p probados en consola | [games/red-dead-redemption-2](games/red-dead-redemption-2/README.md#español) |
 
-Próximo previsto: Red Dead Redemption 2. Todavía no hay nada para ese juego en el repositorio.
+El archivo de Red Dead Redemption 2 también trae un desbloqueo de FPS y parches que fuerzan hacia abajo los ajustes gráficos del juego; su guía indica cuáles están probados.
 
 Un parche solo funciona en la versión exacta del juego que aparece en la tabla, porque cambia direcciones fijas del ejecutable de esa versión.
 
@@ -173,14 +176,14 @@ Si actualizas los parches desde el menú de GoldHEN, los XML se reemplazan por l
 ## Uso
 
 1. Sobre el icono del juego pulsa OPTIONS, abre el menú de parches de GoldHEN y activa **un solo** parche de resolución.
-2. Si el nombre del parche dice que necesita el estirado de GnmScale, abre la app de GnmScale, activa el plugin para el juego, activa **ReShade effects** y activa la técnica que indica la nota del parche.
+2. Si el nombre del parche dice que necesita el estirado de GnmScale (solo en los juegos marcados con "Necesita GnmScale"), abre la app de GnmScale, activa el plugin para el juego, activa **ReShade effects** y activa la técnica que indica la nota del parche.
 3. Cierra y vuelve a abrir el juego. Los parches se cargan cuando el juego arranca.
 
 La guía de cada juego muestra estos pasos con capturas.
 
 ## El efecto CornerStretch
 
-Los juegos parcheados de esta forma dibujan una imagen pequeña en la esquina superior izquierda de una pantalla de 1280×720. Cada técnica amplía un tamaño de esquina a toda la pantalla:
+Los juegos marcados con "Necesita GnmScale" dibujan una imagen pequeña en la esquina superior izquierda de una pantalla de 1280×720. Cada técnica amplía un tamaño de esquina a toda la pantalla:
 
 | Técnica | Esquina que estira | Se usa con |
 |---|---|---|
@@ -243,11 +246,12 @@ Después:
 - El sistema de la PS4 no acepta buffers de pantalla más pequeños que 1280×720. Un juego que pide menos se cierra al arrancar.
 - Un parche de este repositorio baja el tamaño de render interno del juego y, cuando el juego ata ese tamaño a sus buffers de pantalla, mantiene en 1280×720 solo los buffers que se registran en el sistema.
 - Un juego que copia su imagen a la pantalla sin escalarla la muestra entonces en la esquina superior izquierda. `CornerStretch.fx` actúa sobre el fotograma terminado y amplía esa esquina a toda la pantalla.
+- Un juego con escala de resolución propia (Red Dead Redemption 2) conserva sus buffers de pantalla de 1080p y escala solo la escena 3D. El parche activa esa escala y el juego estira la escena por su cuenta.
 
-Como se estira el fotograma completo, en esos juegos la interfaz también queda en baja resolución.
+Donde se estira el fotograma completo, la interfaz también queda en baja resolución. Donde el juego escala solo la escena, la interfaz se mantiene nítida.
 
 ## Créditos
 
-- Parches de baja resolución de GOku99, construidos sobre parches existentes cuyos autores se nombran en la guía de cada juego.
+- Parches de baja resolución de GOku99, construidos sobre parches e investigación existentes cuyos autores se nombran en la guía de cada juego.
 - El resto de los parches de los XML vienen sin cambios de la base de datos de parches de GoldHEN y conservan sus autores originales.
 - GnmScale es un proyecto aparte, de su propio autor.

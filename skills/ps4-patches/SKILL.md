@@ -183,6 +183,18 @@ Useful raw values: 0.5 `0000003f`, 0.67 `1f852b3f`, 50.0 `00004842`, 66.7 `66668
 
 Some games need a code cave first ("Resolution Patch (Master Code)", "ENABLE FIRST") that makes the game read the scale from a fixed place; the variants then overwrite one float inside it (Final Fantasy VII Remake: `c7400400003442` at `0x0569d7d8`, the last four bytes are the float). A new variant is a copy of an existing one with those four bytes changed, and it only works with the master code on.
 
+### 4. A scale index in the game's own settings (Red Dead Redemption 2)
+
+Some console builds keep the PC version's graphics settings, including a resolution scale. Then nothing has to be forced on the screen buffers and no outside stretch is needed: the game scales its 3D scene and keeps the interface sharp. Red Dead Redemption 2 1.32 is this case; the addresses, the settings table and what each partial patch did are in `games/red-dead-redemption-2/NOTES.md`.
+
+What carries over to other games:
+
+- **Look for the settings names.** Strings such as `scalingMode`, `motionBlur`, `ssao`, `taa` next to each other mean the settings block is there. The parser's member table (name hash plus a type byte per entry) gives the order and type of the fields; lay them out with normal alignment and anchor the result on one field whose offset is known. Check it against the access widths in the function that applies the settings: byte reads must land on bools, `vmovss` on floats.
+- **Set the value in the live settings, not only where it is consumed.** Forcing just the render-size calculation gave a small scene drawn unscaled in a corner; replacing just the copy to the global did nothing. The working patch writes the value into the settings node at the moment the game applies its settings (a jump to a code cave that does `mov dword [node+offset], N` and then the displaced instructions) and also forces it where the size is computed.
+- **Code caves.** The zero-filled tail of the code mapping, between the end of the first segment's file data and the next page boundary, is executable and safe to write with `bytes` lines. A cave cannot write to itself at run time, so it has no variables.
+- **Several switchable settings through one hook.** A "master code" patch hooks the apply function once and jumps to a cave of fixed-size slots filled with `nop`; every other patch fills its own slots with one `mov [node+offset], value` each. Patches that are off leave `nop`s. Keep the master block first in the file and generate the whole set with a script so slot addresses stay consistent.
+- **A lower resolution does not always buy frame rate.** On a base console this game ran no faster at 360p than at 540p and the settings patches moved it by 1 or 2 fps: the CPU was the limit. Measure before adding more GPU-side patches.
+
 ### Other kinds
 
 - **FPS**: usually a frame-time float (`0.016666667` = 60, `0.033333333` = 30), a flip-rate/vsync argument (`be 01 00 00 00` = 30 fps cap), or a `jz`→`jmp` (`74`→`eb`). Unlocking FPS without delta-time fixes speeds up the game logic in many engines; the database notes say when.

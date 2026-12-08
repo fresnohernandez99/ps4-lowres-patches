@@ -1,0 +1,330 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- File generated from: /home/runner/work/PS4-PS5-Game-Patch/PS4-PS5-Game-Patch/patches/xml/RedDeadRedemption2-Orbis.xml @ 2024-06-11 22:17:49 Tuesday (UTC +0000) -->
+<Patch>
+    <TitleID>
+        <ID>CUSA03041</ID>
+        <ID>CUSA08519</ID>
+        <ID>CUSA08568</ID>
+    </TitleID>
+    <Metadata Title="Red Dead Redemption 2"
+              Name="Unlock FPS"
+              Author="illusion"
+              PatchVer="1.0"
+              AppVer="01.29"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="bytes" Address="0x0578ab57" Value="be00000000"/>
+        </PatchList>
+    </Metadata>
+    <Metadata Title="Red Dead Redemption 2"
+              Name="Skip Intro"
+              Author="illusion"
+              PatchVer="1.0"
+              AppVer="01.29"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="bytes" Address="0x009b4f44" Value="909090909090"/>
+        </PatchList>
+    </Metadata>
+    <Metadata Title="Red Dead Redemption 2"
+              Name="Resolution Patch (810p)"
+              Note="Internal render scale 3/4 of 1080p (1440x810). Enable only one resolution patch."
+              Author="GOku99"
+              PatchVer="1.0"
+              AppVer="01.32"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="bytes" Address="0x0794bf80" Value="41c784243c01000003000000b80300000089057104ea00e9b8a8e3f8"/>
+            <Line Type="bytes" Address="0x00786846" Value="e935571c07909090909090909090"/>
+            <Line Type="bytes" Address="0x00587b92" Value="ba0300000090"/>
+        </PatchList>
+    </Metadata>
+    <Metadata Title="Red Dead Redemption 2"
+              Name="Resolution Patch (720p)"
+              Note="Internal render scale 2/3 of 1080p (1280x720). Enable only one resolution patch."
+              Author="GOku99"
+              PatchVer="1.0"
+              AppVer="01.32"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="bytes" Address="0x0794bf80" Value="41c784243c01000002000000b80200000089057104ea00e9b8a8e3f8"/>
+            <Line Type="bytes" Address="0x00786846" Value="e935571c07909090909090909090"/>
+            <Line Type="bytes" Address="0x00587b92" Value="ba0200000090"/>
+        </PatchList>
+    </Metadata>
+    <Metadata Title="Red Dead Redemption 2"
+              Name="Resolution Patch (540p)"
+              Note="Internal render scale 1/2 of 1080p (960x540). Enable only one resolution patch."
+              Author="GOku99"
+              PatchVer="1.0"
+              AppVer="01.32"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="bytes" Address="0x0794bf80" Value="41c784243c01000001000000b80100000089057104ea00e9b8a8e3f8"/>
+            <Line Type="bytes" Address="0x00786846" Value="e935571c07909090909090909090"/>
+            <Line Type="bytes" Address="0x00587b92" Value="ba0100000090"/>
+        </PatchList>
+    </Metadata>
+    <Metadata Title="Red Dead Redemption 2"
+              Name="Resolution Patch (360p, experimental)"
+              Note="Internal render scale 1/3 of 1080p (640x360), by editing the game's scale table. Enable only one resolution patch."
+              Author="GOku99"
+              PatchVer="1.0"
+              AppVer="01.32"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="bytes" Address="0x0794bf80" Value="41c784243c01000001000000b80100000089057104ea00e9b8a8e3f8"/>
+            <Line Type="bytes" Address="0x00786846" Value="e935571c07909090909090909090"/>
+            <Line Type="bytes" Address="0x00587b92" Value="ba0100000090"/>
+            <Line Type="bytes32" Address="0x072206a0" Value="0x00000003"/>
+        </PatchList>
+    </Metadata>
+    <Metadata Title="Red Dead Redemption 2"
+              Name="Unlock FPS"
+              Note="Sets the video output flip rate to 60 Hz. Port of the 01.29 patch."
+              Author="GOku99"
+              PatchVer="1.0"
+              AppVer="01.32"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="bytes" Address="0x05853024" Value="31f6909090909090"/>
+        </PatchList>
+    </Metadata>
+    <Metadata Title="Red Dead Redemption 2"
+              Name="Graphics Settings (Master Code, ENABLE FIRST)"
+              Note="Needed by every settings patch below. Does nothing on its own."
+              Author="GOku99"
+              PatchVer="1.0"
+              AppVer="01.32"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="bytes" Address="0x0794b000" Value="909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090"/>
+            <Line Type="bytes" Address="0x0794b030" Value="909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090"/>
+            <Line Type="bytes" Address="0x0794b060" Value="909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090"/>
+            <Line Type="bytes" Address="0x0794b090" Value="909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090"/>
+            <Line Type="bytes" Address="0x0794b0c0" Value="909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090"/>
+            <Line Type="bytes" Address="0x0794b0f0" Value="909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090"/>
+            <Line Type="bytes" Address="0x0794b120" Value="909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090"/>
+            <Line Type="bytes" Address="0x0794b150" Value="909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090"/>
+            <Line Type="bytes" Address="0x0794b180" Value="909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090"/>
+            <Line Type="bytes" Address="0x0794b1b0" Value="909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090"/>
+            <Line Type="bytes" Address="0x0794b1e0" Value="909090909090909090909090909090909090909090909090909090909090909090909090"/>
+            <Line Type="bytes" Address="0x0794b204" Value="498b8424bc010000e9dfb3e3f8"/>
+            <Line Type="bytes" Address="0x007865e8" Value="e9134a1c07909090"/>
+        </PatchList>
+    </Metadata>
+    <Metadata Title="Red Dead Redemption 2"
+              Name="Disable Motion Blur"
+              Note="Turns the motion blur setting off. Needs the Graphics Settings master code."
+              Author="GOku99"
+              PatchVer="1.0"
+              AppVer="01.32"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="bytes" Address="0x0794b000" Value="41c68424b400000000909090"/>
+        </PatchList>
+    </Metadata>
+    <Metadata Title="Red Dead Redemption 2"
+              Name="Disable Anti-Aliasing (TAA + FXAA)"
+              Note="Sets temporal AA to its lowest level and FXAA off. Edges get jagged. Needs the Graphics Settings master code."
+              Author="GOku99"
+              PatchVer="1.0"
+              AppVer="01.32"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="bytes" Address="0x0794b00c" Value="41c784249c01000000000000"/>
+            <Line Type="bytes" Address="0x0794b018" Value="41c68424a001000000909090"/>
+        </PatchList>
+    </Metadata>
+    <Metadata Title="Red Dead Redemption 2"
+              Name="Disable Ambient Occlusion"
+              Note="Sets SSAO to its lowest level (the game treats 0 as off). Needs the Graphics Settings master code."
+              Author="GOku99"
+              PatchVer="1.0"
+              AppVer="01.32"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="bytes" Address="0x0794b024" Value="41c784247c01000000000000"/>
+        </PatchList>
+    </Metadata>
+    <Metadata Title="Red Dead Redemption 2"
+              Name="Low Volumetrics (fog, clouds, light shafts)"
+              Note="Volumetrics, raymarch, volumetric lighting and scattering to the lowest level. Needs the Graphics Settings master code."
+              Author="GOku99"
+              PatchVer="1.0"
+              AppVer="01.32"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="bytes" Address="0x0794b030" Value="41c784248c01000000000000"/>
+            <Line Type="bytes" Address="0x0794b03c" Value="41c78424fc00000000000000"/>
+            <Line Type="bytes" Address="0x0794b048" Value="41c784240001000000000000"/>
+            <Line Type="bytes" Address="0x0794b054" Value="41c78424f800000000000000"/>
+        </PatchList>
+    </Metadata>
+    <Metadata Title="Red Dead Redemption 2"
+              Name="Low Shadows"
+              Note="Shadow, far shadow, soft, grass, terrain shadows to the lowest level; long and particle shadows off. Needs the Graphics Settings master code."
+              Author="GOku99"
+              PatchVer="1.0"
+              AppVer="01.32"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="bytes" Address="0x0794b060" Value="41c784246c01000000000000"/>
+            <Line Type="bytes" Address="0x0794b06c" Value="41c784247001000000000000"/>
+            <Line Type="bytes" Address="0x0794b078" Value="41c78424b000000000000000"/>
+            <Line Type="bytes" Address="0x0794b084" Value="41c78424e400000000000000"/>
+            <Line Type="bytes" Address="0x0794b090" Value="41c784240801000000000000"/>
+            <Line Type="bytes" Address="0x0794b09c" Value="41c68424ea00000000909090"/>
+            <Line Type="bytes" Address="0x0794b0a8" Value="41c68424e800000000909090"/>
+        </PatchList>
+    </Metadata>
+    <Metadata Title="Red Dead Redemption 2"
+              Name="Low Reflections and Water"
+              Note="Reflection, mirror, water, water reflection/refraction to the lowest level; screen-space water reflections off. Needs the Graphics Settings master code."
+              Author="GOku99"
+              PatchVer="1.0"
+              AppVer="01.32"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="bytes" Address="0x0794b0b4" Value="41c784247401000000000000"/>
+            <Line Type="bytes" Address="0x0794b0c0" Value="41c784247801000000000000"/>
+            <Line Type="bytes" Address="0x0794b0cc" Value="41c784248801000000000000"/>
+            <Line Type="bytes" Address="0x0794b0d8" Value="41c78424d000000000000000"/>
+            <Line Type="bytes" Address="0x0794b0e4" Value="41c78424cc00000000000000"/>
+            <Line Type="bytes" Address="0x0794b0f0" Value="41c68424c800000000909090"/>
+        </PatchList>
+    </Metadata>
+    <Metadata Title="Red Dead Redemption 2"
+              Name="Low Lighting"
+              Note="Lighting, ambient lighting and particle lighting to the lowest level. Needs the Graphics Settings master code."
+              Author="GOku99"
+              PatchVer="1.0"
+              AppVer="01.32"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="bytes" Address="0x0794b0fc" Value="41c784249001000000000000"/>
+            <Line Type="bytes" Address="0x0794b108" Value="41c784249401000000000000"/>
+            <Line Type="bytes" Address="0x0794b114" Value="41c78424bc00000000000000"/>
+        </PatchList>
+    </Metadata>
+    <Metadata Title="Red Dead Redemption 2"
+              Name="Low Particles"
+              Note="Particle quality to the lowest level. Needs the Graphics Settings master code."
+              Author="GOku99"
+              PatchVer="1.0"
+              AppVer="01.32"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="bytes" Address="0x0794b120" Value="41c784248401000000000000"/>
+        </PatchList>
+    </Metadata>
+    <Metadata Title="Red Dead Redemption 2"
+              Name="Low Surface Detail"
+              Note="Tessellation, tree tessellation, parallax mapping, decals, fur, trees and deep snow/mud to the lowest level. Needs the Graphics Settings master code."
+              Author="GOku99"
+              PatchVer="1.0"
+              AppVer="01.32"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="bytes" Address="0x0794b12c" Value="41c784246801000000000000"/>
+            <Line Type="bytes" Address="0x0794b138" Value="41c684246401000000909090"/>
+            <Line Type="bytes" Address="0x0794b144" Value="41c784243401000000000000"/>
+            <Line Type="bytes" Address="0x0794b150" Value="41c784241001000000000000"/>
+            <Line Type="bytes" Address="0x0794b15c" Value="41c78424dc00000000000000"/>
+            <Line Type="bytes" Address="0x0794b168" Value="41c784245c01000000000000"/>
+            <Line Type="bytes" Address="0x0794b174" Value="41c784246001000000000000"/>
+        </PatchList>
+    </Metadata>
+    <Metadata Title="Red Dead Redemption 2"
+              Name="Reduced Draw Detail (experimental)"
+              Note="Geometry detail scale 0.5, grass detail 0.3, water simulation lowest. Aimed at CPU load. The direction of these scales is a guess. Needs the Graphics Settings master code."
+              Author="GOku99"
+              PatchVer="1.0"
+              AppVer="01.32"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="bytes" Address="0x0794b180" Value="41c78424440100000000003f"/>
+            <Line Type="bytes" Address="0x0794b18c" Value="41c78424480100009a99993e"/>
+            <Line Type="bytes" Address="0x0794b198" Value="41c78424d400000000000000"/>
+        </PatchList>
+    </Metadata>
+    <Metadata Title="Red Dead Redemption 2"
+              Name="Minimum Draw Detail (experimental)"
+              Note="Geometry detail scale 0.25 and grass detail 0. Stronger version of Reduced Draw Detail; wins over it when both are on. Needs the Graphics Settings master code."
+              Author="GOku99"
+              PatchVer="1.0"
+              AppVer="01.32"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="bytes" Address="0x0794b1a4" Value="41c78424440100000000803e"/>
+            <Line Type="bytes" Address="0x0794b1b0" Value="41c784244801000000000000"/>
+        </PatchList>
+    </Metadata>
+    <Metadata Title="Red Dead Redemption 2"
+              Name="Reduced Character and Vehicle Detail (experimental)"
+              Note="Character and vehicle detail bias -0.5, so simpler models are used sooner. The direction of the bias is a guess. Needs the Graphics Settings master code."
+              Author="GOku99"
+              PatchVer="1.0"
+              AppVer="01.32"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="bytes" Address="0x0794b1bc" Value="41c784244c010000000000bf"/>
+            <Line Type="bytes" Address="0x0794b1c8" Value="41c7842450010000000000bf"/>
+        </PatchList>
+    </Metadata>
+    <Metadata Title="Red Dead Redemption 2"
+              Name="Disable Damage Models"
+              Note="Sets the damage-models-disabled setting. Needs the Graphics Settings master code."
+              Author="GOku99"
+              PatchVer="1.0"
+              AppVer="01.32"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="bytes" Address="0x0794b1d4" Value="41c684240c01000001909090"/>
+        </PatchList>
+    </Metadata>
+    <Metadata Title="Red Dead Redemption 2"
+              Name="Disable Probe Relight Every Frame"
+              Note="Stops light probes from being relit every frame. Needs the Graphics Settings master code."
+              Author="GOku99"
+              PatchVer="1.0"
+              AppVer="01.32"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="bytes" Address="0x0794b1e0" Value="41c684243801000000909090"/>
+        </PatchList>
+    </Metadata>
+    <Metadata Title="Red Dead Redemption 2"
+              Name="Fewer Texture Upgrades Per Frame"
+              Note="Limits texture upgrades to one per frame. Textures sharpen more slowly. Needs the Graphics Settings master code."
+              Author="GOku99"
+              PatchVer="1.0"
+              AppVer="01.32"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="bytes" Address="0x0794b1ec" Value="41c78424e000000001000000"/>
+        </PatchList>
+    </Metadata>
+    <Metadata Title="Red Dead Redemption 2"
+              Name="Checkerboard Rendering (experimental)"
+              Note="Turns the game's checkerboard setting on. Meant for PS4 Pro; may do nothing or corrupt the image on a base console. Needs the Graphics Settings master code."
+              Author="GOku99"
+              PatchVer="1.0"
+              AppVer="01.32"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="bytes" Address="0x0794b1f8" Value="41c68424e900000001909090"/>
+        </PatchList>
+    </Metadata>
+    <Metadata Title="Red Dead Redemption 2"
+              Name="No Ambient Population (experimental)"
+              Note="Stops ambient people and animals from spawning (mission characters stay). A test of how much the population costs, not a way to play."
+              Author="GOku99"
+              PatchVer="1.0"
+              AppVer="01.32"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="bytes" Address="0x018416d0" Value="31c0c3"/>
+        </PatchList>
+    </Metadata>
+</Patch>
